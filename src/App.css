@@ -1,38 +1,181 @@
 .App {
-  text-align: center;
+  text-align: left;
+  background-color: #eaf4ea;
+  position: relative
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.vegetable-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; /* space between boxes */
+  justify-content: center; /* center align horizontally */
+  align-items: stretch; /* make all boxes equal height */
+  padding: 20px;
+  background-image: radial-gradient(circle,  #61d419 5%,#0bec5a 50%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.vegetable-box {
+  flex: 1 1 300px; /* grow/shrink with min width */
+  max-width: 300px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: content-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+}
+
+.vegetable-text {
+  background-color: #c8e6c9;
+  /* background-image: conic-gradient(beige, rgb(49, 142, 248) 250deg) ; */
+  box-shadow: 0 2px 2px 0 rgb(220, 222, 223), 2px 4px 4px 0 rgb(106, 126, 135);
+  border: 2px  #4caf6f;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-right: 50px;
+  padding: 8px 12px;
+  color: #1b5e20;
+}
+
+.vegetable-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  /* box-shadow: 0 5px 2px 10px rgb(220, 222, 223); */
+
+  /* object-fit: cover; */
+}
+
+
+ @keyframes headerAnimation{
+  from  {color: #15da1f}
+  to {color: #961855}
 }
 
 .App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+  background-color: #e8f5e9; /* Elegant pale green */
+  background-image: linear-gradient(lime,yellow);
+  color: #2e7d32;            /* Deep green text */
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* Soft shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 180vh;
+}
+
+.caption-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  height: 2.5rem; /* or whatever fits your caption */
+}
+
+#App-caption {
+  position: absolute;
+  white-space: nowrap;
+  animation: captionScroll 4s linear infinite, fadeIn 1.5s ease-out forwards, colorPulse 2s infinite;
+  color: rgb(239, 11, 11);
+}
+
+@keyframes captionScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Fade-in effect */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Color pulse effect */
+@keyframes colorPulse {
+  0%   { color: rgb(239, 11, 11); }
+  50%  { color: rgb(255, 165, 0); } /* orange */
+  100% { color: rgb(239, 11, 11); }
+}
+
+
+#App-caption:hover {
+  animation-play-state: paused;
+}
+
+.App-header:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(159, 43, 43, 0.25); /* Deeper shadow on hover */
+  animation-name: headerAnimation;
+  animation-duration: 4s;
+}
+
+.vegetable-quantity{
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap:5px; 
+}
+.vegetable-quantity button{
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.vegetable-quantity input {
+  width: 60px;
+  height: 35px;
+  text-align: center;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  box-sizing: border-box;
+}
+
+.mainButtons button{
+  margin-bottom: 10px;
+  margin-left: 5px;
+  padding: 6px 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.cart-container {
+  position: fixed; /* or absolute if inside a positioned parent */
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.cart-button {
+  position: relative;
+  background-color: #4CAF50;
   color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.notification {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background-color: red;
+  color: white;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 50%;
+  font-weight: bold;
+  box-shadow: 0 0 2px rgba(0,0,0,0.3);
 }
